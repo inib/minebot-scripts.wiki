@@ -1,7 +1,7 @@
-**M1nebot**
+### M1nebot
 * [Home](https://github.com/inib/minebot-scripts/wiki/Home)
 
-**Befehlsreferenz**
+### Befehlsreferenz
 * [Eigene Befehle](https://github.com/inib/minebot-scripts/wiki/Eigene-Befehle)
 * [Chat Moderation](https://github.com/inib/minebot-scripts/wiki/Chatmoderation)
 * [Schoki System](https://github.com/inib/minebot-scripts/wiki/Schokisystem)
@@ -9,5 +9,5 @@
 * [Wettsystem](https://github.com/inib/minebot-scripts/wiki/Wettsystem)
 * [Befehlsliste](https://github.com/inib/minebot-scripts/wiki/Befehlsliste)
 
-**Dokumentation**  
+### Dokumentation  
 *(soon)*
