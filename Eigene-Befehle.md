@@ -1,4 +1,3 @@
-# Eigene Befehle
 *./commands/customCommands.js*
 
 1. [Befehle erstellen/bearbeiten](#befehle-erstellenbearbeiten)

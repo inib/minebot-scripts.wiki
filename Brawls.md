@@ -1,5 +1,3 @@
-# Brawls
-
 Aus allen Brawllteilnehmern wird ein Sieger per Zufall ermittelt.  
 Der Sieger bekommt **10** Schoki pro Teilnehmer.
 

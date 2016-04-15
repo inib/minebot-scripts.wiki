@@ -1,5 +1,3 @@
-# Liste benutzerdefinierter Befehle
-
 *(Stand 2016/04/10)*
 
 |Befehl | Inhalt |

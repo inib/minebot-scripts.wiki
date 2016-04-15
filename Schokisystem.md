@@ -1,4 +1,3 @@
-# Schokisystem
 ./systems/pointSystem.js
 
 Derzeit bekomt man nur während eines Streams **8** Schoki pro **10** Minuten gutgeschrieben.  

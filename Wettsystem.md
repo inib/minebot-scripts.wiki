@@ -1,4 +1,3 @@
-# Wettsystem
 *./systems/betSystem.js*
 
 1. [Beschreibung](#beschreibung)

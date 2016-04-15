@@ -1,4 +1,3 @@
-# Chatmoderation
 *./core/chatModeration.js*
 
 1. [QuickMod Befehle](#quickmod-befehle)
