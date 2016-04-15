@@ -1,8 +1,9 @@
 # Eigene Befehle
 *./commands/customCommands.js*
 
-1. [Befehle](#befehle)
+1. [Befehle erstellen/bearbeiten](#befehle-erstellenbearbeiten)
 2. [Aliase](#aliase)
+
 ---
 ## Befehle erstellen/bearbeiten
 
