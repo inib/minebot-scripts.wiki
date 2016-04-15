@@ -3,6 +3,7 @@
 1. [Beschreibung](#beschreibung)
 1. [Modfunktionen](#modfunktionen)
 1. [Plebfunktionen](#plebfunktionen)
+
 ---
 ## Beschreibung
 Alle Einsätze werden in einem *Pot* gespeichert. Alle Teilnehmer, die richtig getippt haben, bekommen abhängig von ihrem Einsatz ihren Anteil vom Pot ausgezahlt. Es gibt derzeit keine Bonusschoki für einen richtigen Tipp.  
