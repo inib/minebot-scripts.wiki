@@ -4,6 +4,7 @@
 2. [Anti-Link Bekämpfung](#anti-link-bekämpfung)
 3. [Zeichen/Spamerkennung](#zeichenspamerkennung)
 4. [Ausnahmeregelungen](#ausnahmeregelungen)
+
 ---
 
 **Vorsicht:** Der Bot beherrscht einige, mächtige Spambekämpfungsfunktionen, falsch konfiguriert hat er das Potential in Sekunden den Chat leerzuräumen.
