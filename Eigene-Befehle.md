@@ -1,6 +1,11 @@
 # Eigene Befehle
 *./commands/customCommands.js*
 
+1. [Befehle](#befehle)
+2. [Aliase](#aliase)
+---
+## Befehle erstellen/bearbeiten
+
 * Hinzufügen: (*Moderatoren*)
 
         !addcom <Befehl> <Text>
@@ -19,7 +24,7 @@
 
 [*Rechtegruppen*: Viewer (7), Regular (6), Subscriber (3), Moderator (2), Administrator (1), Broadcaster (0)]
 
-## Wildcards für `<Text>`
+### Wildcards für `<Text>`
 `(sender)` = derjenige der den Befehl ausgeführt hat  
 `(@sender)` = so. mit @ vor Name  
 `(touser)` = eine andere Person (wird durch sender ersetzt, falls nicht angegeben)  
@@ -45,7 +50,7 @@
 
         !delalias <Alias>
     
-#### Beispiel
+### Beispiel
 	!addcom kappa Kappa 123
 	!aliascom keepo kappa
     !keepo 
