@@ -7,7 +7,8 @@
 * [Schoki System](https://github.com/inib/minebot-scripts/wiki/Schokisystem)
 * [Brawls](https://github.com/inib/minebot-scripts/wiki/Brawls)
 * [Wettsystem](https://github.com/inib/minebot-scripts/wiki/Wettsystem)
-* [Befehlsliste](https://github.com/inib/minebot-scripts/wiki/Befehlsliste)
+* [Benutzer-Befehle](https://github.com/inib/minebot-scripts/wiki/Befehlsliste)
+* [Alle Befehle](https://github.com/inib/minebot-scripts/wiki/Alle-Befehle)
 
 ### Dokumentation  
 *(soon)*
