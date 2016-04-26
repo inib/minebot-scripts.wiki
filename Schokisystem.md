@@ -1,4 +1,4 @@
-./systems/pointSystem.js
+## Info
 
 Derzeit bekomt man nur während eines Streams **8** Schoki pro **10** Minuten gutgeschrieben.  
 Subscriber, Moderatoren, Administratoren erhalten **16** Schoki pro **10** Minuten.
@@ -8,8 +8,7 @@ Subscriber, Moderatoren, Administratoren erhalten **16** Schoki pro **10** Minut
 * Abfrage des eigenen Kontos
 
         !schoki
-        
+
 * Schoki Top10 abfragen
 
         !top5
-        
