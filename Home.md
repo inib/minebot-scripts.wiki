@@ -5,7 +5,6 @@ Hier findest du neben der Befehlsreferenz auch ausführliche Erklärungen zu ein
 
 Nicht nur dieses Wiki, sondern auch die Persönlichkeit des Bots wird hier im GitHub verwaltet. Ihr seid also herzlich eingeladen eure Ideen einzubringen und Fehler aufzustörbern. ([Issues](https://github.com/inib/minebot-scripts/issues))
 
-
 ### Technische Infos
 
 Das Hauptprogramm basiert auf Java - exportiert aber nahezu alle Funktionalität, wie Datenbank, Chat und Webservices an ein JavaScript Interface (Rhino).
