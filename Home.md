@@ -1,6 +1,6 @@
 ## Willkommen in der M1nebot Wiki
 
-Willkommen in der M1nebot Wiki, M1nebot ist der höchstpersönliche Chatrobot des Twitchkanals #germandota(link).
+Willkommen in der M1nebot Wiki, M1nebot ist der höchstpersönliche Chatrobot des Twitchkanals [#germandota](https://www.twitch.tv/germandota).
 Hier findest du neben der Befehlsreferenz auch ausführliche Erklärungen zu einigen Funktionen und allgemeine Hinweise zum Twitch Chat.
 
 Nicht nur dieses Wiki, sondern auch die Persönlichkeit des Bots wird hier im GitHub verwaltet. Ihr seid also herzlich eingeladen eure Ideen einzubringen und Fehler aufzustörbern. ([Issues](https://github.com/inib/minebot-scripts/issues))
