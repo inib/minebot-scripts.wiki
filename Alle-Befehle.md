@@ -1,5 +1,5 @@
 # minebot commands
-m1nebot @commandpath Parser. Executed on: 15/09/2016 @ 06:02:07 
+m1nebot @commandpath Parser. Executed on: 15/09/2016 @ 06:07:32 
 
 * [./commands](#./commands)
   * [customCommands.js](#customCommands.js)
@@ -30,7 +30,6 @@ m1nebot @commandpath Parser. Executed on: 15/09/2016 @ 06:02:07
   * [opferschoki.js](#opferschoki.js)
 * [./handlers](#./handlers)
   * [emotesHandler.js](#emotesHandler.js)
-  * [gameWispHandler.js](#gameWispHandler.js)
   * [keywordHandler.js](#keywordHandler.js)
   * [panelHandler.js](#panelHandler.js)
   * [subscribeHandler.js](#subscribeHandler.js)
@@ -562,42 +561,6 @@ Doom the chat (for testing purposes)
 ### emotesHandler.js
 *./handlers/emotesHandler.js*
 
-### gameWispHandler.js
-*./handlers/gameWispHandler.js*
-
-`!gamewisp`  
-Base command for GameWisp options.  
-
-`!gamewisp`  
-Base command for GameWisp options.  
-
-`!gamewisp`  
-Base command for GameWisp options.  
-
-`!gamewisp`  
-Base command for GameWisp options.  
-
-`!gamewisp`  
-Base command for GameWisp options.  
-
-`!gamewisp`  
-Base command for GameWisp options.  
-
-`!gamewisp`  
-Base command for GameWisp options.  
-
-`!gamewisp`  
-Base command for GameWisp options.  
-
-`!gamewisp`  
-Base command for GameWisp options.  
-
-`!gamewisp`  
-Base command for GameWisp options.  
-
-`!gamewisp`  
-Base command for GameWisp options.  
-
 ### keywordHandler.js
 *./handlers/keywordHandler.js*
 
@@ -899,4 +862,4 @@ Deletes customized rank.
 *Needed rights:* **Viewer**  
 
 
-m1nebot @commandpath Parser. Executed on: 15/09/2016 @ 06:02:07 
+m1nebot @commandpath Parser. Executed on: 15/09/2016 @ 06:07:32 
