@@ -1,5 +1,5 @@
 # minebot commands
-m1nebot @commandpath Parser. Executed on: 16/04/2016 @ 05:02:14 
+m1nebot @commandpath Parser. Executed on: 15/09/2016 @ 06:02:07 
 
 * [./commands](#./commands)
   * [customCommands.js](#customCommands.js)
@@ -16,6 +16,7 @@ m1nebot @commandpath Parser. Executed on: 16/04/2016 @ 05:02:14
   * [fileSystem.js](#fileSystem.js)
   * [gameMessages.js](#gameMessages.js)
   * [jsTimers.js](#jsTimers.js)
+  * [keywordCoolDown.js](#keywordCoolDown.js)
   * [logging.js](#logging.js)
   * [misc.js](#misc.js)
   * [patternDetector.js](#patternDetector.js)
@@ -24,17 +25,16 @@ m1nebot @commandpath Parser. Executed on: 16/04/2016 @ 05:02:14
   * [timeSystem.js](#timeSystem.js)
   * [updates.js](#updates.js)
   * [whisper.js](#whisper.js)
-* [./devtools](#./devtools)
-  * [globalsDummy.js](#globalsDummy.js)
 * [./games](#./games)
   * [brawl.js](#brawl.js)
   * [opferschoki.js](#opferschoki.js)
 * [./handlers](#./handlers)
   * [emotesHandler.js](#emotesHandler.js)
+  * [gameWispHandler.js](#gameWispHandler.js)
   * [keywordHandler.js](#keywordHandler.js)
+  * [panelHandler.js](#panelHandler.js)
   * [subscribeHandler.js](#subscribeHandler.js)
   * [youtubeHandler.js](#youtubeHandler.js)
-* [./lang](#./lang)
 * [./systems](#./systems)
   * [betSystem.js](#betSystem.js)
   * [cleanupSystem.js](#cleanupSystem.js)
@@ -59,8 +59,8 @@ Replaces the given custom command
 Delete a custom command  
 *Needed rights:* **Moderator**  
 
-`!aliascom [alias] [command]`  
-Create an alias to any command  
+`!aliascom [alias] [existing command] [parameters]`  
+Create an alias to any command, optionally with parameters  
 *Needed rights:* **Moderator**  
 
 `!delalias [alias]`  
@@ -79,13 +79,29 @@ Set the permissions for a subcommand
 Set the amount of points a command should cost  
 *Needed rights:* **Administrator**  
 
+`!paycom [command] [amount]`  
+Set the amount of points a command should pay a viewer  
+*Needed rights:* **Moderator**  
+
 `!listtags`  
 Displays a list of tags that may be used in custom commands  
 *Needed rights:* **Moderator**  
 
 `!commands`  
-Provides a list of all available commands.  
+Provides a list of all available custom commands.  
 *Needed rights:* **Viewer**  
+
+`!botcommands`  
+Will show you all of the bots commands  
+*Needed rights:* **Moderator**  
+
+`!disablecom [command]`  
+Disable a command from being used in chat  
+*Needed rights:* **Moderator**  
+
+`!enablecom [command]`  
+Enable a command thats been disabled from being used in chat  
+*Needed rights:* **Moderator**  
 
 ### highlightCommand.js
 *./commands/highlightCommand.js*
@@ -124,13 +140,29 @@ Tell if the stream is online or not
 Announce the current amount of viewers in the chat  
 *Needed rights:* **Moderator**  
 
-`!game [game title]`  
-Announce Twitch game title or set the game title.  
-*Needed rights:* **Viewer [Administrator]**  
+`!game`  
+Announce Twitch game title and play time if online.  
+*Needed rights:* **Viewer**  
 
-`!title [stream title]`  
-Announce Twitch stream title or set the stream title  
-*Needed rights:* **Viewer [Administrator]**  
+`!game set [game title]`  
+Set Twitch game title  
+*Needed rights:* **Administrator**  
+
+`!title`  
+Announce Twitch stream title  
+*Needed rights:* **Viewer**  
+
+`!title set [stream title]`  
+Set Twitch stream title  
+*Needed rights:* **Administrator**  
+
+`!playtime`  
+Tell's you how long the streamer has been playing that game for, in the current stream  
+*Needed rights:* **Viewer**  
+
+`!vod`  
+Displays stream uptime and current VOD or, if offline, the last VOD available.  
+*Needed rights:* **Viewer**  
 
 ### subhypeCommand.js
 *./commands/subhypeCommand.js*
@@ -142,13 +174,19 @@ Puts a subhype message in the chat
 ### topCommand.js
 *./commands/topCommand.js*
 
-`!top5`  
-Get the top 5 viewers in the channel based on points  
-*Needed rights:* **Viewer**  
+`!top`  
+By default it will disaplay the top5 people with the most points. This can be changed.  
 
-`!top5time`  
-Get the top 5 viewers in the channel based on time  
-*Needed rights:* **Viewer**  
+`!toptime`  
+By default it will disaplay the top5 people with the most time. This can be changed.  
+
+`!topamount`  
+Set how many people who up in the !top points list.  
+*Needed rights:* **Administrator**  
+
+`!toptimeamount`  
+Set how many people who up in the !toptime list.  
+*Needed rights:* **Administrator**  
 
 
 ---
@@ -156,9 +194,21 @@ Get the top 5 viewers in the channel based on time
 ### chatModerator.js
 *./core/chatModerator.js*
 
-`!permit [user]`  
-Permit someone to post a link for a configured period of time  
-*Needed rights:* **Moderator**  
+`!moderation spamtracker [on / off]`  
+Enable/Disable the spam tracker. This limits how many messages a user can sent in 30 seconds by default  
+*Needed rights:* **Administrator**  
+
+`!moderation spamtrackerlimit [amount of messages]`  
+Sets how many messages a user can sent in 30 seconds by default  
+*Needed rights:* **Administrator**  
+
+`!moderation spamtrackertime [amount in seconds]`  
+Sets how many messages a user can sent in 30 seconds by default  
+*Needed rights:* **Administrator**  
+
+`!moderation spamtrackermessage [message]`  
+Sets the spam tracker warning message  
+*Needed rights:* **Administrator**  
 
 `!blacklist`  
 Show usage of command to manipulate the blacklist of words in chat  
@@ -170,27 +220,31 @@ Adds a word to the blacklist
 
 `!blacklist remove [id]`  
 Removes a word from the blacklist based on ID.  
-*Needed rights:* **Administrator**  
+*Needed rights:* **Moderator**  
 
 `!blacklist show [id]`  
 Shows the blacklist word related to the ID.  
-*Needed rights:* **Administrator**  
+*Needed rights:* **Moderator**  
 
 `!whitelist`  
 Shows usage of command to manipulate the whitelist links  
-*Needed rights:* **Administrator**  
+*Needed rights:* **Moderator**  
 
 `!whitelist add [link]`  
 Adds a link to the whitelist  
-*Needed rights:* **Administrator**  
+*Needed rights:* **Moderator**  
 
 `!whitelist remove [id]`  
 Removes a link from the whitelist based on ID.  
-*Needed rights:* **Administrator**  
+*Needed rights:* **Moderator**  
 
 `!whitelist show [id]`  
 Shows a link in the whitelist based on ID.  
-*Needed rights:* **Administrator**  
+*Needed rights:* **Moderator**  
+
+`!permit [user]`  
+Permit someone to post a link for a configured period of time  
+*Needed rights:* **Moderator**  
 
 `!moderation`  
 Shows usage for the various chat moderation options  
@@ -224,12 +278,24 @@ Enable/Disable the message color filter
 Enable/Disable the longmessages filter  
 *Needed rights:* **Administrator**  
 
-`!moderation regulars [true / false]`  
-Allow regulars to post links  
+`!moderation regulars [links / caps / symbols / spam / emotes / colors / longmessages / spamtracker] [true / false]`  
+Enable or disable if regulars get moderated by that filter  
 *Needed rights:* **Administrator**  
 
-`!moderation subscribers [true / false]`  
-Allows subscribers to post links  
+`!moderation subscribers [links / caps / symbols / spam / emotes / colors / longmessages / spamtracker] [true / false]`  
+Enable or disable if subscribers get moderated by that filter  
+*Needed rights:* **Administrator**  
+
+`!moderation silenttimeout [links / caps / symbols / spam / emotes / colors / longmessages / blacklist / spamtracker/ all] [true / false]`  
+Enable or disable if the warning and timeout message will be said for that filter  
+*Needed rights:* **Administrator**  
+
+`!moderation warningtime [links / caps / symbols / spam / emotes / colors / longmessages / spamtracker] [time in seconds]`  
+Sets a warning time for a filter. This is when the user gets timed out for the first time  
+*Needed rights:* **Administrator**  
+
+`!moderation timeouttime [links / caps / symbols / spam / emotes / colors / longmessages / spamtracker] [time in seconds]`  
+Sets a timeout time for a filter. This is when a user gets timed out the for the second time  
 *Needed rights:* **Administrator**  
 
 `!moderation linksmessage [message]`  
@@ -300,30 +366,32 @@ Sets the amount of emotes allowed in a message
 Sets the amount of characters allowed in a message  
 *Needed rights:* **Administrator**  
 
-`!moderation timeouttime [seconds]`  
-Sets the time in seconds for how a long a user gets timed out  
-*Needed rights:* **Administrator**  
-
-`!moderation warningtime [seconds]`  
-Sets the time in seconds for how a long a user gets purged for  
-*Needed rights:* **Administrator**  
-
 `!moderation messagecooldown [seconds]`  
-Sets a cooldown in seconds on the timeout messages  
+Sets a cooldown in seconds on the timeout messages (minimum is 10 seconds)  
+*Needed rights:* **Administrator**  
+
+`!moderation messagecooldown messagecooldown [seconds]`  
+Sets a cooldown in seconds on the timeout messages (minimum is 10 seconds)  
+*Needed rights:* **Administrator**  
+
+`!moderation blacklisttimeouttime [seconds]`  
+Sets the timeout time for the blacklist  
 *Needed rights:* **Administrator**  
 
 ### commandCoolDown.js
 *./core/commandCoolDown.js*
 
-`!coolcom [command] [seconds]`  
-Sets a cooldown in seconds for a command or a keyword. Use minus 1 for seconds to remove it.  
-*Needed rights:* **Administrator**  
+`! [seconds]`  
+No description  
 
 `!toggleglobalcooldown`  
 Enables/Disables the global command cooldown.  
 *Needed rights:* **Administrator**  
 
-`!globalcooldown [seconds]`  
+`!toggleperusercooldown`  
+Enables/Disables the per  
+
+`!globalcooldowntime [seconds]`  
 Sets the global cooldown time in seconds.  
 *Needed rights:* **Administrator**  
 
@@ -335,7 +403,7 @@ Enable/Disable mods being affected by cooldowns
 *./core/commandPause.js*
 
 `!pausecommands [seconds]`  
-Pause all command usage for the given amount of time. If [seconds] is not present, uses a default value (5 mins)  
+Pause all command usage for the given amount of time. If [seconds] is not present, uses a default value  
 *Needed rights:* **Moderator**  
 
 `!pausecommands clear [seconds]`  
@@ -354,19 +422,30 @@ Unpause commands
 ### jsTimers.js
 *./core/jsTimers.js*
 
+### keywordCoolDown.js
+*./core/keywordCoolDown.js*
+
 ### logging.js
 *./core/logging.js*
 
 `!log`  
-Get current logging status  
+Get current logging usage  
 *Needed rights:* **Administrator**  
 
-`!log enable`  
-Enable logging  
+`!log rotatedays [days]`  
+Display or set number of days to rotate the logs. 0 to disable log rotation.  
 *Needed rights:* **Administrator**  
 
-`!log disable`  
-Disable logging  
+`!log files [days]`  
+Toggle the logging of files  
+*Needed rights:* **Administrator**  
+
+`!log files [days]`  
+Toggle the logging of events  
+*Needed rights:* **Administrator**  
+
+`!log files [days]`  
+Toggle the logging of errors  
 *Needed rights:* **Administrator**  
 
 ### misc.js
@@ -380,19 +459,22 @@ Disable logging
 
 `!users`  
 List users currently in the channel  
-*Needed rights:* **Administrator**  
+*Needed rights:* **Moderator**  
 
 `!mods`  
 List mods currently in the channel  
 *Needed rights:* **Moderator**  
 
-`!group [username] [groupId]`  
-Get your current group or optionally set the usergroup for a user.  
-*Needed rights:* **Administrator**  
+`!permission [username] [groupId]`  
+Get your current permission or optionally set the user permission for a user.  
+*Needed rights:* **Moderator**  
 
-`!grouppoints [groupId] [online/offline] [points]`  
-Show/set the points gained for each group. minus 1 defaults to the global configuration.  
-*Needed rights:* **Administrator**  
+`! [username] [groupId]`  
+No description  
+
+`!permission`  
+Give's you all the permissions with there id's  
+*Needed rights:* **Moderator**  
 
 ### streamInfo.js
 *./core/streamInfo.js*
@@ -402,7 +484,7 @@ Show/set the points gained for each group. minus 1 defaults to the global config
 
 `!time`  
 Announce amount of time spent in channel  
-*Needed rights:* **Viewer**  
+*Needed rights:* **Administrator**  
 
 `!time add [user] [seconds]`  
 Add seconds to a user's logged time (for correction purposes)  
@@ -416,17 +498,17 @@ Take seconds from a user's logged time (for correction purposes)
 Set the amount of hours a user has to be logged to automatically become a regular  
 *Needed rights:* **Administrator**  
 
-`!time offlinetime [hours]`  
-Toggle logging a user's time when the channel is offline  
+`!time autolevel [hours]`  
+Auto levels a user to regular after hitting 50 hours.  
 *Needed rights:* **Administrator**  
 
-`!time modpermtoggle [hours]`  
-Toggle permissions for changing user's logged time between admin/mod  
+`!time autolevel autolevel [hours]`  
+Auto levels a user to regular after hitting 50 hours.  
 *Needed rights:* **Administrator**  
 
 `!streamertime`  
 Announce the caster's local time  
-*Needed rights:* **Viewer**  
+*Needed rights:* **Administrator**  
 
 `!timezone [timezone name]`  
 Show configured timezone or optionally set the timezone. See List: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones  
@@ -440,13 +522,6 @@ Show configured timezone or optionally set the timezone. See List: https://en.wi
 
 `!togglewhispermode`  
 Toggle whisper mode  
-*Needed rights:* **Administrator**  
-
-
----
-## ./devtools
-### globalsDummy.js
-*./devtools/globalsDummy.js*
 
 
 ---
@@ -487,6 +562,42 @@ Doom the chat (for testing purposes)
 ### emotesHandler.js
 *./handlers/emotesHandler.js*
 
+### gameWispHandler.js
+*./handlers/gameWispHandler.js*
+
+`!gamewisp`  
+Base command for GameWisp options.  
+
+`!gamewisp`  
+Base command for GameWisp options.  
+
+`!gamewisp`  
+Base command for GameWisp options.  
+
+`!gamewisp`  
+Base command for GameWisp options.  
+
+`!gamewisp`  
+Base command for GameWisp options.  
+
+`!gamewisp`  
+Base command for GameWisp options.  
+
+`!gamewisp`  
+Base command for GameWisp options.  
+
+`!gamewisp`  
+Base command for GameWisp options.  
+
+`!gamewisp`  
+Base command for GameWisp options.  
+
+`!gamewisp`  
+Base command for GameWisp options.  
+
+`!gamewisp`  
+Base command for GameWisp options.  
+
 ### keywordHandler.js
 *./handlers/keywordHandler.js*
 
@@ -502,40 +613,37 @@ Adds a keyword and a response
 Removes a given keyword  
 *Needed rights:* **Administrator**  
 
+`! [keyword]`  
+No description  
+
+`! [keyword]`  
+No description  
+
+### panelHandler.js
+*./handlers/panelHandler.js*
+
 ### subscribeHandler.js
 *./handlers/subscribeHandler.js*
 
 `!subwelcometoggle`  
 Enable or disable subscription alerts  
-*Needed rights:* **Administrator**  
+*Needed rights:* **Moderator**  
 
 `!resubwelcometoggle`  
 Eenable or disable resubsciption alerts  
-*Needed rights:* **Administrator**  
+*Needed rights:* **Moderator**  
 
 `!submessage [message]`  
 Set a welcome message for new subscribers when a reward is given  
-*Needed rights:* **Administrator**  
+*Needed rights:* **Moderator**  
 
 `!resubmessage [message]`  
 Set a message for resubscribers when a reward is given  
-*Needed rights:* **Administrator**  
-
-`!submessagenoreward [message]`  
-Set a welcome message for new subscribers when no reward is given  
-*Needed rights:* **Administrator**  
-
-`!resubmessagenoreward [message]`  
-Set a message for resubscribers when no reward is given  
-*Needed rights:* **Administrator**  
+*Needed rights:* **Moderator**  
 
 `!subscribereward [points]`  
 Set an award for subscribers  
-*Needed rights:* **Administrator**  
-
-`!subscribercount`  
-Provide the number of subscribers  
-*Needed rights:* **Administrator**  
+*Needed rights:* **Moderator**  
 
 `!subscribers`  
 Enables subscription only chat mode  
@@ -568,9 +676,6 @@ Removes a youtube playlist
 Sets the youtube API key for playlists  
 *Needed rights:* **Administrator**  
 
-
----
-## ./lang
 
 ---
 ## ./systems
@@ -620,8 +725,16 @@ Set the maximum value of a bet.
 ### cleanupSystem.js
 *./systems/cleanupSystem.js*
 
-`!cleanup`  
-Run a cleanup on the database (Removing any data from users that haven't been seen for a while)  
+`!cleanup time [amount in seconds]`  
+Will remove users from the times table with less then the seconds you chose.  
+*Needed rights:* **Administrator**  
+
+`!cleanup points [amount of points]`  
+Will remove users from the points table with less then the points you chose.  
+*Needed rights:* **Administrator**  
+
+`!cleanup all [time in seconds]`  
+Will remove users from all the db tables with less then the seconds you chose.  
 *Needed rights:* **Administrator**  
 
 ### noticeSystem.js
@@ -629,7 +742,7 @@ Run a cleanup on the database (Removing any data from users that haven't been se
 
 `!notice`  
 Base command for managing notices  
-*Needed rights:* **Administrator**  
+*Needed rights:* **Administrator - Administrator**  
 
 `!notice get [id]`  
 Gets the notice related to the ID  
@@ -644,7 +757,7 @@ Removes the notice related to the given ID
 *Needed rights:* **Administrator**  
 
 `!notice add [message or command]`  
-Adds a notice, with a custom message, or a command (command:command)  
+Adds a notice, with a custom message, or a command ex: !notice add command:COMMANDS_NAME  
 *Needed rights:* **Administrator**  
 
 `!notice interval [minutes]`  
@@ -663,8 +776,8 @@ Shows current notice configuration
 Toggles notices on and off  
 *Needed rights:* **Administrator**  
 
-`!notice reload [message count]`  
-Reloads all notices  
+`!notice toggleoffline [message count]`  
+Toggles on and off if notices can be said in chat if the channel is offline  
 *Needed rights:* **Administrator**  
 
 ### pointSystem.js
@@ -672,10 +785,6 @@ Reloads all notices
 
 `!points`  
 Announce points in chat when no parameters are given.  
-*Needed rights:* **Viewer**  
-
-`!points [user] [username]`  
-Check the points of the user given by username  
 *Needed rights:* **Viewer**  
 
 `!points add [username] [amount]`  
@@ -692,6 +801,10 @@ Set the user's points balance to an amount
 
 `!points all [amount]`  
 Send an amount of points to all users in the chat  
+*Needed rights:* **Administrator**  
+
+`!points takeall [amount]`  
+Remove an amount of points to all users in the chat  
 *Needed rights:* **Administrator**  
 
 `!points setname single [name]`  
@@ -721,6 +834,26 @@ Set the points payout interval for when the channel is online
 `!points setofflineinterval [minutes]`  
 Set the points payout interval for when the channel is offline  
 *Needed rights:* **Administrator**  
+
+`!points bonus [amount] [time in minutes]`  
+Gives a bonus amount of points at each payouts  
+*Needed rights:* **Administrator**  
+
+`!points resetall [amount] [time in minutes]`  
+Deletes everyones points  
+*Needed rights:* **Administrator**  
+
+`!makeitrain [amount]`  
+Send a random amount of points to each user in the channel  
+*Needed rights:* **Administrator**  
+
+`!gift [user] [amount]`  
+Give points to a friend.  
+*Needed rights:* **Regular**  
+
+`!penalty [user] [time]`  
+Stop a user from gaining points for X amount of minutes.  
+*Needed rights:* **Moderator**  
 
 ### ranksSystem.js
 *./systems/ranksSystem.js*
@@ -766,4 +899,4 @@ Deletes customized rank.
 *Needed rights:* **Viewer**  
 
 
-m1nebot @commandpath Parser. Executed on: 16/04/2016 @ 05:02:14 
+m1nebot @commandpath Parser. Executed on: 15/09/2016 @ 06:02:07 
