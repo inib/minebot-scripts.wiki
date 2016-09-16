@@ -9,6 +9,6 @@ Subscriber, Moderatoren, Administratoren erhalten **16** Schoki pro **10** Minut
 
         !schoki
 
-* Schoki Top10 abfragen
+* Schoki Topliste abfragen
 
-        !top5
+        !top
