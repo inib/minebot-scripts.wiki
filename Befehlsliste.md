@@ -45,7 +45,6 @@
 | pc | Martins Pc: i7 4790k auf 4,75 Ghz übertaktet; 8GB Ram; Nividia 980 GTX. |
 | ping | Martin hat Osteuropa als Suchoption festgelegt, weil die Server für Osteuropa in Österreich stehen. Dort hat man als Bayer einen besseren Ping. Die Server für Westeuropa stehen in Luxemburg. |
 | pokemon | Pokémon-Meister Martin nimmt euch mit auf seiner Reise durch München, um alle Taschen-Monster zu fangen und der beste Trainer der Welt zu werden! ;) Hier gehts zur Playlist: http://bit.ly/29WqOze |
-| rangliste | Die Schoki-Ränge, die man im Chat erreichen kann, sind (in der Reihenfolge von Wenig bis Viel Schoki): "LEtzter" (0 Schoki), "LEiche" (ab 50), "LEergut" (ab 200), "LEvel-Up" (ab 450), "LEichtgewicht" (ab 800), "LEpragnom" (ab 1250), "LEbendiger" (ab 1800), "LEguan" (ab 2450),"LEopard" | (ab 3200), "LEgionär" (ab 4050), "LEutnant" (ab 5000), "LEader" (ab 6050), "LEthal" (ab 7200), "LEgion Commander" (ab 8450) und "LEgende" (ab 9800). |
 | sam | Von Aliens, Schokthulu und Diabetes bedroht schreit (sender) um Hilfe von ganz oben! Commander LE schickt seine beste Kämpferin um die Community zu unterstützen. Mit Mettkit, Schwert und Waffe ausgerüstet bahnt sich Anführerin Sam "Slayer" Frosch den Weg durch die Massen und sorgtwieder für | Ruhe im Chat. |
 | schokiinfo | Derzeit bekommt man während eines Streams 8 Schoki alle 10 Minuten gutgeschrieben. Subscriber, Moderatoren, Administratoren erhalten 16 Schoki pro 10 Minuten. |
 | shop | Mit Schoki könnt ihr in Martins Online-Shop einkaufen: http://tinyurl.com/b3pnl5j |
